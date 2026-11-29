@@ -153,6 +153,18 @@ Install dependencies:
 ```bash
 pip install -r requirements.txt
 ```
+## MCP Integration
+
+The project integrates a read-only MCP server using FastMCP.
+
+The `ask_customer_feedback` tool allows users to:
+- Analyze negative customer feedback.
+- Identify fit and sizing complaints.
+- Generate business improvement recommendations.
+
+MCP integration was tested successfully using MCP Inspector.
+
+See [MCP Testing Documentation](MCP_TESTING.md) for test cases and results.
 
 Configure your PostgreSQL database and Groq API key using environment variables before running the project.
 
