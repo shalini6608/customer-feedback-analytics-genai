@@ -34,6 +34,19 @@ The Customer Feedback GenAI Assistant was tested using MCP Inspector to verify t
 
 **Status:** Passed
 
+### Test 4: Overall Sentiment Analysis
+**Question:** Summarize the overall customer sentiment and identify the major areas for improvement.
+
+**Result:** Generated an overall sentiment summary, identified positive themes around style and visual appeal, and suggested product Q&A functionality as an improvement opportunity.
+
+**Status:** Passed
+
+## Additional Verification
+- MCP server successfully disconnected and reconnected.
+- The `ask_customer_feedback` tool executed successfully after reconnection.
+
+**Status:** Passed
+
 ## Testing Limitations
 - Each response was based on a small retrieved sample of five reviews.
 - Retrieved examples do not represent the entire dataset.
@@ -41,4 +54,4 @@ The Customer Feedback GenAI Assistant was tested using MCP Inspector to verify t
 - Sentiment predictions may contain classification errors.
 
 ## Conclusion
-The MCP server successfully connected through MCP Inspector, exposed the `ask_customer_feedback` tool, and generated responses for all three test questions.
+The MCP server successfully connected through MCP Inspector, exposed the `ask_customer_feedback` tool, and generated responses for all four test questions. Disconnect and reconnect testing also confirmed that the server could be reconnected successfully.
