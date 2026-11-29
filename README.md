@@ -1,7 +1,9 @@
+
 # Customer Feedback Analytics Pipeline with GenAI Insight Assistant
 
 ## Project Overview
-An end-to-end customer feedback analytics solution that combines Data Analytics, Machine Learning, and Generative AI to analyse e-commerce customer reviews, identify sentiment patterns, and generate business insights through a GenAI-powered assistant.
+
+An end-to-end customer feedback analytics solution that combines Data Analytics, Machine Learning, and Generative AI to analyse e-commerce customer reviews, identify sentiment patterns, and generate meaningful business insights through a GenAI-powered assistant.
 
 ## Technologies Used
 
@@ -33,7 +35,33 @@ An end-to-end customer feedback analytics solution that combines Data Analytics,
 10. Read-only MCP integration
 11. Interactive Power BI dashboard development
 
+## Project Architecture
+
+```mermaid
+flowchart TD
+    A["E-commerce Reviews Dataset"]
+    B["Python Data Cleaning"]
+    C["PostgreSQL Database"]
+    D["RoBERTa Sentiment Classification"]
+    E["Sentiment Results"]
+
+    F["Power BI Dashboard"]
+
+    G["Text Embeddings"]
+    H["FAISS Vector Database"]
+    I["LangChain RAG"]
+    J["LangGraph Workflow"]
+    K["Groq LLM"]
+    L["MCP Integration"]
+    M["GenAI Insight Assistant"]
+
+    A --> B --> C --> D --> E
+    E --> F
+    E --> G --> H --> I --> J --> K --> L --> M
+```
+
 ## Dataset
+
 **Women's Clothing E-Commerce Reviews Dataset**
 
 The dataset contains customer reviews, ratings, product information, and recommendation details.
@@ -47,9 +75,23 @@ The dataset contains customer reviews, ratings, product information, and recomme
 | Negative Reviews | 3,557 (15.71%) |
 | Neutral Reviews | 1,246 (5.50%) |
 
+## Model Evaluation
+
+The RoBERTa sentiment classification model was evaluated using a manually labelled validation sample.
+
+| Metric | Result |
+|---|---:|
+| Validation Reviews | 43 |
+| Correct Predictions | 40 |
+| Incorrect Predictions | 3 |
+| Accuracy | 93.02% |
+
+Note: The accuracy represents the validation sample, not the entire dataset.
+
 ## Power BI Dashboard
 
-The interactive dashboard presents:
+The interactive Power BI dashboard presents:
+
 - Total customer reviews
 - Positive, negative, and neutral sentiment distribution
 - Customer rating analysis
@@ -60,32 +102,61 @@ The interactive dashboard presents:
 
 ## GenAI Insight Assistant
 
-The assistant uses Retrieval-Augmented Generation (RAG) to retrieve relevant customer reviews and generate responses to feedback-related questions.
+The GenAI assistant uses Retrieval-Augmented Generation (RAG) to retrieve relevant customer reviews and generate responses to feedback-related questions.
 
-Key components:
-- FAISS-based semantic retrieval
-- LangChain retrieval and generation
-- LangGraph workflow
-- Groq LLM
-- Read-only MCP tool integration
+### Key Components
+
+- Sentence Transformers for text embeddings
+- FAISS for semantic retrieval
+- LangChain for RAG
+- LangGraph for workflow orchestration
+- Groq LLM for response generation
+- MCP for tool integration
+
+### Example Questions
+
+- What are the common customer complaints?
+- What do customers say about clothing fit and sizing?
+- What are the common fabric-quality issues?
+- Why are customers giving low ratings?
+
+## Project Documentation
+
+- [Project Architecture](PROJECT_ARCHITECTURE.md)
+- [Model Evaluation](MODEL_EVALUATION.md)
+- [GenAI Assistant Examples](GENAI_ASSISTANT_EXAMPLES.md)
 
 ## Project Files
 
-- `Customer Feedback Pipeline.ipynb` – Data processing and analysis
-- `customer_feedback_mcp.py` – MCP integration
-- `requirements.txt` – Python dependencies
-- `Customer Feedback Pipeline.pbix` – Power BI dashboard
-- `Customer Feedback Dashboard.png` – Dashboard preview
+| File | Description |
+|---|---|
+| Customer Feedback Pipeline.ipynb | Data processing and analysis |
+| customer_feedback_mcp.py | MCP integration |
+| requirements.txt | Python dependencies |
+| Customer Feedback Pipeline.pbix | Power BI dashboard |
+| Customer Feedback Dashboard.png | Dashboard preview |
+| MODEL_EVALUATION.md | Model evaluation details |
+| PROJECT_ARCHITECTURE.md | Project architecture |
+| GENAI_ASSISTANT_EXAMPLES.md | GenAI assistant documentation |
 
 ## Installation
 
+Clone the repository:
+
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/shalini6608/customer-feedback-analytics-genai.git
 cd customer-feedback-analytics-genai
+```
+
+Install dependencies:
+
+```bash
 pip install -r requirements.txt
 ```
 
 Configure your PostgreSQL database and Groq API key using environment variables before running the project.
 
 ## Project Status
+
 **Completed**
+
