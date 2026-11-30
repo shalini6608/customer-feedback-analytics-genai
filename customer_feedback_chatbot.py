@@ -1,5 +1,9 @@
 import streamlit as st
-import customer_feedback_mcp as mcp
+import os
+
+os.environ["GROQ_API_KEY"] = st.secrets["GROQ_API_KEY"]
+
+from customer_feedback_mcp import feedback_app
 feedback_app = mcp.workflow.compile()
 
 st.set_page_config(
