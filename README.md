@@ -168,6 +168,13 @@ See [MCP Testing Documentation](MCP_TESTING.md) for test cases and results.
 
 Configure your PostgreSQL database and Groq API key using environment variables before running the project.
 
+### Live Demo
+
+Try the deployed GenAI Customer Feedback Assistant:
+
+[Open Customer Feedback AI Assistant](https://customer-feedback-analytics-genai-kkf9acnortwlxki2jmlwi9.streamlit.app/)
+
+
 ## Project Status
 
 **Completed**
