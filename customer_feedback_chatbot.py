@@ -4,7 +4,6 @@ import os
 os.environ["GROQ_API_KEY"] = st.secrets["GROQ_API_KEY"]
 
 from customer_feedback_mcp import feedback_app
-feedback_app = mcp.workflow.compile()
 
 st.set_page_config(
     page_title="Customer Feedback AI Assistant",
