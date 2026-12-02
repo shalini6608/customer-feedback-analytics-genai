@@ -35,7 +35,7 @@ st.set_page_config(
 # Previously reported prediction snapshot.
 # These are snapshot values, not live database counts.
 
-POSITIVE = 17836
+POSITIVE = 17837
 NEGATIVE = 3557
 NEUTRAL = 1246
 
@@ -186,9 +186,12 @@ with st.sidebar:
     )
 
     if feedback_app is None:
-        st.error("InsightAI backend is unavailable.")
-    else:
-        st.success("InsightAI backend connected.")
+    st.error("InsightAI backend is unavailable.")
+else:
+    st.markdown(
+        "<p style='color:#16A34A; font-weight:600;'>✓ InsightAI backend connected.</p>",
+        unsafe_allow_html=True
+    )
 
 
 page = st.session_state.page
