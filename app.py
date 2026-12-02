@@ -185,9 +185,9 @@ with st.sidebar:
         "Turning Customer Feedback into Business Intelligence."
     )
 
-    if feedback_app is None:
+if feedback_app is None:
     st.error("InsightAI backend is unavailable.")
-    else:
+else:
     st.markdown(
         "<p style='color:#16A34A; font-weight:600;'>✓ InsightAI backend connected.</p>",
         unsafe_allow_html=True
